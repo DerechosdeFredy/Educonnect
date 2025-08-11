@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Perfil</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <!-- Same header -->
+    </header>
+    <main>
+        <section class="profile">
+            <h2 class="profile__title">Perfil de Usuario</h2>
+            <div class="profile__info" id="profileInfo"></div>
+            <button class="profile__edit-button">Editar Perfil</button>
+            <form class="profile__form" id="editProfileForm" style="display: none;">
+                <input type="text" class="profile__input" placeholder="Nombre" required>
+                <input type="text" class="profile__input" placeholder="Intereses académicos">
+                <input type="text" class="profile__input" placeholder="Carrera/Facultad">
+                <textarea class="profile__input" placeholder="Biografía"></textarea>
+                <button type="submit" class="profile__button">Guardar</button>
+            </form>
+            <h3 class="profile__posts-title">Mis Publicaciones</h3>
+            <div class="profile__posts" id="userPosts"></div>
+        </section>
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>

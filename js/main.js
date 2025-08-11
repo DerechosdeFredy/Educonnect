@@ -80,3 +80,50 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
 if (window.location.pathname.includes("index.html") && !localStorage.getItem("isLoggedIn")) {
     window.location.href = "login.html";
 }
+
+// Load profile
+function loadProfile() {
+    const user = JSON.parse(localStorage.getItem("user"));
+    const profileInfo = document.getElementById("profileInfo");
+    if (user) {
+        profileInfo.innerHTML = `
+            <h3>${user.name}</h3>
+            <p>Rol: ${user.role}</p>
+            <p>Intereses: ${user.interests || "No especificado"}</p>
+            <p>Carrera: ${user.career || "No especificado"}</p>
+            <p>Bio: ${user.bio || "No especificado"}</p>
+        `;
+    }
+    const userPosts = posts.filter(post => post.author === user.name);
+    const postsContainer = document.getElementById("userPosts");
+    postsContainer.innerHTML = "";
+    userPosts.forEach(post => {
+        const postElement = document.createElement("div");
+        postElement.classList.add("posts__card");
+        postElement.innerHTML = `
+            <h3 class="posts__card-title">${post.content}</h3>
+            <small>${post.date}</small>
+        `;
+        postsContainer.appendChild(postElement);
+    });
+}
+
+// Edit profile
+document.getElementById("editProfileForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const user = JSON.parse(localStorage.getItem("user"));
+    user.name = this.querySelectorAll(".profile__input")[0].value;
+    user.interests = this.querySelectorAll(".profile__input")[1].value;
+    user.career = this.querySelectorAll(".profile__input")[2].value;
+    user.bio = this.querySelectorAll(".profile__input")[3].value;
+    localStorage.setItem("user", JSON.stringify(user));
+    this.style.display = "none";
+    loadProfile();
+    alert("Perfil actualizado");
+});
+
+document.querySelector(".profile__edit-button").addEventListener("click", () => {
+    document.getElementById("editProfileForm").style.display = "block";
+});
+
+window.onload = loadProfile;
