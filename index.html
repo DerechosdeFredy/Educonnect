@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Inicio</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <img src="assets/images/logo.png" alt="EduConnect Logo" class="header__logo">
+        <nav class="header__nav">
+            <ul class="header__nav-list">
+                <li><a href="index.html" class="header__nav-link">Inicio</a></li>
+                <li><a href="profile.html" class="header__nav-link">Perfil</a></li>
+                <li><a href="events.html" class="header__nav-link">Eventos</a></li>
+                <li><a href="login.html" class="header__nav-link">Iniciar Sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="banner">
+            <h1 class="banner__title">Bienvenidos a EduConnect</h1>
+            <p class="banner__text">Conecta, comparte y aprende en nuestra red académica.</p>
+        </section>
+        <section class="posts">
+            <h2 class="posts__title">Publicaciones Recientes</h2>
+            <div class="posts__grid" id="postsGrid">
+                <!-- Posts will be added dynamically via JS -->
+            </div>
+            <form class="post-form" id="postForm">
+                <textarea class="post-form__input" placeholder="Escribe una publicación..." required></textarea>
+                <select class="post-form__category" required>
+                    <option value="" disabled selected>Categoría</option>
+                    <option value="investigacion">Investigación</option>
+                    <option value="eventos">Eventos</option>
+                    <option value="preguntas">Preguntas</option>
+                    <option value="recursos">Recursos</option>
+                </select>
+                <button type="submit" class="post-form__button">Publicar</button>
+            </form>
+        </section>
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>

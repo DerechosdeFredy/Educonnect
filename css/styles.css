@@ -1,0 +1,93 @@
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #2c3e50;
+    color: white;
+}
+.header__logo {
+    height: 50px;
+}
+.header__nav-list {
+    display: flex;
+    list-style: none;
+    gap: 1rem;
+}
+.header__nav-link {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.header__nav-link:hover {
+    color: #3498db;
+}
+
+/* Banner */
+.banner {
+    text-align: center;
+    padding: 2rem;
+    background-color: #ecf0f1;
+}
+.banner__title {
+    font-size: 2.5rem;
+    color: #2c3e50;
+}
+.banner__text {
+    font-size: 1.2rem;
+    color: #7f8c8d;
+}
+
+/* Posts */
+.posts {
+    padding: 2rem;
+}
+.posts__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+.posts__card {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    border-radius: 8px;
+    background-color: white;
+}
+.posts__card-title {
+    font-size: 1.2rem;
+    color: #2c3e50;
+}
+.post-form {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.post-form__input, .post-form__category {
+    padding: 0.5rem;
+    font-size: 1rem;
+}
+.post-form__button {
+    padding: 0.5rem 1rem;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.post-form__button:hover {
+    background-color: #2980b9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header__nav-list {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .banner__title {
+        font-size: 2rem;
+    }
+}
