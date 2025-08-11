@@ -1,4 +1,4 @@
-/* Header */
+/* Estilos para el encabezado (común a todas las páginas) */
 .header {
     display: flex;
     justify-content: space-between;
@@ -24,7 +24,7 @@
     color: #3498db;
 }
 
-/* Banner */
+/* Estilos para el banner (página principal - Step 2) */
 .banner {
     text-align: center;
     padding: 2rem;
@@ -39,7 +39,7 @@
     color: #7f8c8d;
 }
 
-/* Posts */
+/* Estilos para las publicaciones (página principal - Step 2) */
 .posts {
     padding: 2rem;
 }
@@ -81,7 +81,103 @@
     background-color: #2980b9;
 }
 
-/* Responsive Design */
+/* Estilos para login/registro (login.html - Step 3) */
+.auth {
+    padding: 2rem;
+    max-width: 400px;
+    margin: 0 auto;
+}
+.auth__title {
+    text-align: center;
+    color: #2c3e50;
+}
+.auth__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+.auth__input {
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.auth__button {
+    padding: 0.5rem;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.auth__button:hover {
+    background-color: #2980b9;
+}
+
+/* Estilos para el perfil (profile.html - Step 4) */
+.profile {
+    padding: 2rem;
+}
+.profile__info {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+.profile__edit-button, .profile__button {
+    padding: 0.5rem 1rem;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.profile__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.profile__input {
+    padding: 0.5rem;
+    font-size: 1rem;
+}
+
+/* Estilos para eventos (events.html - Step 5) */
+.events {
+    padding: 2rem;
+}
+.events__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+.events__input {
+    padding: 0.5rem;
+    font-size: 1rem;
+}
+.events__button {
+    padding: 0.5rem 1rem;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.events__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+.events__card {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+/* Diseño responsivo para todas las páginas */
 @media (max-width: 768px) {
     .header__nav-list {
         flex-direction: column;

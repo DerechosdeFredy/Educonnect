@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Login/Registro</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <!-- Same header as index.html -->
+    </header>
+    <main>
+        <section class="auth">
+            <h2 class="auth__title">Registro</h2>
+            <form class="auth__form" id="registerForm">
+                <input type="text" class="auth__input" placeholder="Nombre" required>
+                <input type="email" class="auth__input" placeholder="Correo institucional" pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.edu$" required>
+                <input type="password" class="auth__input" placeholder="Contraseña" minlength="6" required>
+                <select class="auth__input" required>
+                    <option value="" disabled selected>Rol</option>
+                    <option value="estudiante">Estudiante</option>
+                    <option value="docente">Docente</option>
+                    <option value="investigador">Investigador</option>
+                </select>
+                <button type="submit" class="auth__button">Registrarse</button>
+            </form>
+            <h2 class="auth__title">Iniciar Sesión</h2>
+            <form class="auth__form" id="loginForm">
+                <input type="email" class="auth__input" placeholder="Correo institucional" required>
+                <input type="password" class="auth__input" placeholder="Contraseña" required>
+                <button type="submit" class="auth__button">Iniciar Sesión</button>
+            </form>
+        </section>
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>

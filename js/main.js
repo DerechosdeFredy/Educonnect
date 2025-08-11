@@ -50,3 +50,33 @@ function commentPost(id) {
 
 // Load posts on page load
 window.onload = loadPosts;
+
+// Register
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const name = this.querySelectorAll(".auth__input")[0].value;
+    const email = this.querySelectorAll(".auth__input")[1].value;
+    const password = this.querySelectorAll(".auth__input")[2].value;
+    const role = this.querySelectorAll(".auth__input")[3].value;
+    localStorage.setItem("user", JSON.stringify({ name, email, role }));
+    alert("Registro exitoso. Por favor, inicia sesión.");
+    this.reset();
+});
+
+// Login
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const email = this.querySelectorAll(".auth__input")[0].value;
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (user && user.email === email) {
+        localStorage.setItem("isLoggedIn", "true");
+        window.location.href = "index.html";
+    } else {
+        alert("Correo o contraseña incorrectos");
+    }
+});
+
+// Restrict access
+if (window.location.pathname.includes("index.html") && !localStorage.getItem("isLoggedIn")) {
+    window.location.href = "login.html";
+}
