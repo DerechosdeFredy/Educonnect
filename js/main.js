@@ -127,3 +127,41 @@ document.querySelector(".profile__edit-button").addEventListener("click", () => 
 });
 
 window.onload = loadProfile;
+
+const events = [
+    { id: 1, title: "Conferencia de Biología", description: "Evento sobre edición genética.", date: "2025-09-01", category: "conferencia" }
+];
+
+function loadEvents() {
+    const eventsList = document.getElementById("eventsList");
+    eventsList.innerHTML = "";
+    events.forEach(event => {
+        const eventElement = document.createElement("div");
+        eventElement.classList.add("events__card");
+        eventElement.innerHTML = `
+            <h3>${event.title}</h3>
+            <p>${event.description}</p>
+            <small>${event.date} - ${event.category}</small>
+            <button onclick="registerEvent(${event.id})">Inscribirse</button>
+        `;
+        eventsList.appendChild(eventElement);
+    });
+}
+
+document.getElementById("eventForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const title = this.querySelectorAll(".events__input")[0].value;
+    const description = this.querySelectorAll(".events__input")[1].value;
+    const date = this.querySelectorAll(".events__input")[2].value;
+    const category = this.querySelectorAll(".events__input")[3].value;
+    events.push({ id: events.length + 1, title, description, date, category });
+    loadEvents();
+    this.reset();
+    alert("Evento creado con éxito");
+});
+
+function registerEvent(id) {
+    alert(`Inscrito al evento ${id}`);
+}
+
+window.onload = loadEvents;

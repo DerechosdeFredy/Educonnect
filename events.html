@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Eventos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <!-- Same header -->
+    </header>
+    <main>
+        <section class="events">
+            <h2 class="events__title">Eventos Académicos</h2>
+            <form class="events__form" id="eventForm">
+                <input type="text" class="events__input" placeholder="Título" required>
+                <textarea class="events__input" placeholder="Descripción" required></textarea>
+                <input type="date" class="events__input" required>
+                <select class="events__input" required>
+                    <option value="" disabled selected>Categoría</option>
+                    <option value="conferencia">Conferencia</option>
+                    <option value="seminario">Seminario</option>
+                </select>
+                <button type="submit" class="events__button">Crear Evento</button>
+            </form>
+            <div class="events__list" id="eventsList"></div>
+        </section>
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>
